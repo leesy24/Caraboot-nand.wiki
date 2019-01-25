@@ -42,6 +42,13 @@ git clone https://github.com/8devices/Caraboot-nand.git
 cd Caraboot-nand/
 git checkout caraboot
 ```
+or
+```
+cd your_work_dir
+git clone https://github.com/8devices/Caraboot-nand.git Caraboot-nand_SGMII_fix
+cd Caraboot-nand_SGMII_fix/
+git checkout SGMII_fix
+```
 
 
 Build:
