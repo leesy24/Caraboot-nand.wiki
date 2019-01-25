@@ -12,7 +12,7 @@ Build
 
 Download:
 ```
-cd your_work_dir
+cd ~/Caraboot-nand_build
 git clone git://git.buildroot.net/buildroot
 ```
  
@@ -37,14 +37,14 @@ make
 
 Download:
 ```
-cd your_work_dir
+cd ~/Caraboot-nand_build
 git clone https://github.com/8devices/Caraboot-nand.git
 cd Caraboot-nand/
 git checkout caraboot
 ```
 or
 ```
-cd your_work_dir
+cd ~/Caraboot-nand_build
 git clone https://github.com/8devices/Caraboot-nand.git Caraboot-nand_SGMII_fix
 cd Caraboot-nand_SGMII_fix/
 git checkout SGMII_fix
@@ -54,7 +54,7 @@ git checkout SGMII_fix
 Build:
 ```
 make rambutan_defconfig
-CROSS_COMPILE=your_work_dir/buildroot/output/host/usr/bin/mips-linux- make
+CROSS_COMPILE=~/Caraboot-nand_build/buildroot/output/host/usr/bin/mips-linux- make
 ```
 
 The bootloader binary will be saved to ```u-boot.bin``` file.
@@ -63,5 +63,5 @@ You can now use this file to upgrade your bootloader on Rambutan board.
 To build SPI version:
 ```
 make rambutan_spi_defconfig
-CROSS_COMPILE=your_work_dir/buildroot/output/host/usr/bin/mips-linux- make
+CROSS_COMPILE=~/Caraboot-nand_build/buildroot/output/host/usr/bin/mips-linux- make
 ```
