@@ -22,6 +22,8 @@ cd buildroot
 git checkout tags/2014.08 -b 2014.08
 make menuconfig
 ```
+- https://github.com/8devices/Caraboot/issues/2
+
 In Target Options select Target Architecture as MIPS (big endian) and Target Architecture Variant as mips 32r2.
 In Toolchain select GCC Compiler version as gcc 4.7.x.
 Save and exit.
