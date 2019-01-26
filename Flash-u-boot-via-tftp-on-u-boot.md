@@ -30,31 +30,45 @@ setenv ipaddr 192.168.1.1; setenv serverip 192.168.1.100
 ```
 Download firmware from TFTP server (file name can be changed if you need)
 ```
-ath> tftpboot 80060000 openwrt-8devices-v2.9-ar71xx-nand-rambutan-squashfs-nand-factory.ubi
+ath> tftpboot 80060000 u-boot.bin
 Using eth0 device
 TFTP from server 192.168.1.100; our IP address is 192.168.1.1
-Filename 'openwrt-8devices-v2.9-ar71xx-nand-rambutan-squashfs-nand-factory.ubi'.
+Filename 'u-boot'.
 Load address: 0x80060000
 Loading: #################################################################
-         #################################################################
-         #################################################################
-         #################################################################
          #####################################################
          5.6 MiB/s
 done
-Bytes transferred = 4587520 (460000 hex)
+Bytes transferred = 4587520 (0x83000hex)
 ath> 
+```
+```
+ath> usb reset
+resetting USB...
+USB0:   USB EHCI 1.00
+scanning bus 0 for devices... 2 USB Device(s) found
+USB1:   USB EHCI 1.00
+scanning bus 1 for devices... 1 USB Device(s) found
+       scanning usb for storage devices... 1 Storage Device(s) found
+ath> fatls usb 0:1
+            system volume information/
+   536576   u-boot.bin 
+
+1 file(s), 1 dir(s)
+ath> fatload usb 0:1 80060000 u-boot.bin
+reading u-boot.bin
+538624 bytes read in 36 ms (14.3 MiB/s)
 ```
 Next step erases old firmware and writes the new one. Only perform it, if previous step was successful and 'Bytes transferred =' matches actual size of firmware image file.
 ```
-ath> nand erase.part ubi; nand write 80060000 ubi ${filesize}
+ath> nand erase.part u-boot; nand write 80060000 u-boot ${filesize}
 
-NAND erase.part: device 0 offset 0x600000, size 0x7a00000
-Erasing at 0x7fe0000 -- 100% complete.
+NAND erase.part: device 0 offset 0x0, size 0x300000
+Erasing at 0x2e0000 -- 100% complete.
 OK
 
-NAND write: device 0 offset 0x600000, size 0x460000
- 4587520 bytes written: OK
+NAND write: device 0 offset 0x0, size 0x83000
+ 536576 bytes written: OK
 ath> 
 ```
 * Flashing is done, you can reset the board
